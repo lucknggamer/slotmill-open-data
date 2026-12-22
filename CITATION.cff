@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this dataset when using the data."
+type: dataset
+title: "Slotmill game specifications and RTP variants"
+authors:
+  - name: "Slotmill Demo"
+url: "https://slotmill.app/data-report/"
+version: "2026-12-18"
+date-released: 2026-12-18
+license: CC-BY-4.0

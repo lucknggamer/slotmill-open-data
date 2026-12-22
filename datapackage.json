@@ -1,0 +1,30 @@
+{
+  "name": "slotmill-game-specifications",
+  "title": "Slotmill game specifications and RTP variants",
+  "homepage": "https://slotmill.app/data-report/",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Slotmill game catalog",
+      "path": "https://slotmill.com/games/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "specifications",
+      "path": "slotmill-games.json",
+      "format": "json"
+    },
+    {
+      "name": "rtp",
+      "path": "slotmill-rtp.csv",
+      "format": "csv",
+      "encoding": "utf-8"
+    }
+  ]
+}
