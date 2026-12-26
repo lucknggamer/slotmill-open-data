@@ -1,23 +1,39 @@
 # Slotmill game specifications and RTP variants
 
-This independent snapshot from [Slotmill Demo](https://slotmill.app/data-report/) covers 63 games released between 2020 and 2026. It records the available return-to-player (RTP) variants from the studio's published specifications. The snapshot date is 18 December 2026.
+This snapshot comes from [Slotmill Demo](https://slotmill.app/), an independent guide to Slotmill games. Slotmill Demo is not the game studio. The studio's own website is [slotmill.com](https://slotmill.com/). The guide contains affiliate links to Rainbet; this repository contains none.
+
+The data covers 63 games released between 2020 and 2026 and records the return-to-player (RTP) figures in the studio's published specifications. The snapshot date is 26 December 2026.
 
 ## Files
 
 - [CSV](slotmill-rtp.csv) contains one row per game. Join on the stable slug or game ID. Preserve release dates as text because some sources give a month without a day.
-- [JSON](slotmill-games.json) includes all variants, language lists, product sheet links and the source for each game. Missing values are left empty or null.
+- [JSON](slotmill-games.json) adds language lists, product sheet links and the source for each game. Missing values are left empty or null.
 - [BibTeX](slotmill-games.bib) and [RIS](slotmill-games.ris) provide reference metadata.
 
-Values such as 96.04% represent percentages. The numerical primaryRtp field in JSON is the highest published variant, expressed in percentage points. It does not establish the setting at any operator. maxWinNum is a multiplier of the stake. Volatility labels follow the publisher's descriptions.
+## RTP fields
+
+| `rtp_type` | Meaning | Games |
+| --- | --- | --- |
+| `dual` | Two published versions, in `rtp_variant_1` and `rtp_variant_2` | 39 |
+| `single` | One published value, in `rtp_variant_1` | 23 |
+| `range` | A published range from `rtp_min` to `rtp_max`, with no separate versions (Three Samurai) | 1 |
+
+RTP values are numbers in percentage points, so 96.04 means 96.04%. `primaryRtp` in the JSON is the highest published value. It does not show which version an operator runs. `bet_min` and `bet_max` are the published stake limits. `max_win_num` is a multiple of the stake. Volatility labels follow the publisher's descriptions.
+
+## Changes on 26 December 2026
+
+- New CSV columns: `rtp_type`, `rtp_min`, `rtp_max`, `bet_min` and `bet_max`. The last two replace `bet_range`.
+- RTP columns no longer contain a percent sign.
+- New JSON fields: `rtpType`, `rtpRange`, `betMin` and `betMax`. Three Samurai is now a range and has no entries in `rtpVariants`.
 
 ## Reproduce the figures
 
-Use the CSV to count games by release year, then compare the number of rows with a second RTP variant. To calculate the mean of the highest published variants, take the arithmetic mean of the non-null primaryRtp fields. The results describe a catalog, without any weighting by number of players or wagers.
+Count games by release year from the CSV, then count the rows whose `rtp_type` is `dual`. To calculate the mean of the highest published values, take the arithmetic mean of the non-null `primaryRtp` fields. The results describe a catalog, without any weighting by number of players or wagers.
 
-See [methodology](https://slotmill.app/methodology/), [checking a specific game version](https://slotmill.app/rtp-check-guide/) and [corrections](https://slotmill.app/contact/). Refer to the linked [Slotmill catalog](https://slotmill.com/games/) for published product specifications.
+See [methodology](https://slotmill.app/methodology/), [checking a specific game version](https://slotmill.app/rtp-check-guide/) and [corrections](https://slotmill.app/contact/). Refer to the [Slotmill catalog](https://slotmill.com/games/) for the published product specifications.
 
 ## Attribution
 
 Slotmill Demo (2026). *Slotmill game specifications and RTP variants*. https://slotmill.app/data-report/
 
-The compilation is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Slotmill Demo, link to the license and identify changes. Referenced third-party documents, images, games and marks remain with their respective owners.
+The compilation is published under [CC BY 4.0](LICENSE). Credit Slotmill Demo, link to the license and identify changes. Referenced third-party documents, images, games and marks remain with their respective owners.
