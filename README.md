@@ -2,7 +2,7 @@
 
 This snapshot comes from [Slotmill Demo](https://slotmill.app/), an independent guide to Slotmill games. Slotmill Demo is not the game studio. The studio's own website is [slotmill.com](https://slotmill.com/). The guide contains affiliate links to Rainbet; this repository contains none.
 
-The data covers 63 games released between 2020 and 2026 and records the return-to-player (RTP) figures in the studio's published specifications. The snapshot date is 26 December 2026.
+The data covers 63 games released between 2020 and 2026 and records the return-to-player (RTP) figures in the studio's published specifications. The snapshot date is 26 December 2026. One value was corrected on 27 December 2026.
 
 ## Files
 
@@ -19,6 +19,10 @@ The data covers 63 games released between 2020 and 2026 and records the return-t
 | `range` | A published range from `rtp_min` to `rtp_max`, with no separate versions (Three Samurai) | 1 |
 
 RTP values are numbers in percentage points, so 96.04 means 96.04%. `primaryRtp` in the JSON is the highest published value. It does not show which version an operator runs. `bet_min` and `bet_max` are the published stake limits. `max_win_num` is a multiple of the stake. Volatility labels follow the publisher's descriptions.
+
+## Correction on 27 December 2026
+
+- Wild Bison Stampede has 20 paylines, not 40. The game rules and the product sheet text both say 20. The earlier value came from the specification field on the studio's website, which says 40. No other value changed.
 
 ## Changes on 26 December 2026
 
